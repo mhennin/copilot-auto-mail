@@ -1,0 +1,2 @@
+Drop new documents (reviews, briefs, transcripts, updated resume) here.
+Flow 3 (daily memory housekeeping) will ingest them and move them to /processed/{date}/ when done.

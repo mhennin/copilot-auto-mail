@@ -1,0 +1,3 @@
+# Flow JSON files land here after running tools/export-flows.ps1
+# against a tenant where the flows have been built manually following
+# SETUP.md sections 8-12.
