@@ -1,0 +1,32 @@
+{
+  "id": "NA02",
+  "name": "NA02 - Queue Email History Review",
+  "supportedImportMode": "Manual or Power Automate Copilot assisted build. Not a generated import package.",
+  "trigger": "Manual trigger.",
+  "connectors": [
+    "Office 365 Outlook",
+    "Excel Online (Business)",
+    "OneDrive for Business"
+  ],
+  "inputs": [
+    "Config BootstrapHistoryDays",
+    "Config MaxEmailsPerRun"
+  ],
+  "actions": [
+    "Get recent Sent Items with Office 365 Outlook Get emails (V3).",
+    "Get recent Inbox messages with Office 365 Outlook Get emails (V3).",
+    "Append metadata and body previews to EmailDecisionLog.",
+    "Create small prompt packet text files in /EmailCopilotPOC/PromptPackets.",
+    "Add PromptQueue rows with PromptType=Email History Learning."
+  ],
+  "outputs": [
+    "EmailDecisionLog rows",
+    "Prompt packet text files",
+    "PromptQueue rows"
+  ],
+  "safety": [
+    "Use small batches.",
+    "Store previews and metadata, not full message bodies.",
+    "No email moves or drafts."
+  ]
+}

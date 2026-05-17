@@ -1,0 +1,32 @@
+Create a Power Automate cloud flow named "NA20 - Digest and Control Email".
+
+Use only standard connectors:
+- Excel Online (Business)
+- Office 365 Outlook
+
+Trigger:
+- Scheduled recurrence at 08:00, 12:00, and 16:00 local time. If the designer only supports one recurrence, create three copies or use one recurrence plus a condition.
+
+Files:
+- Workbook: /EmailCopilotPOC/EmailMemory.xlsx
+
+Steps:
+1. List DigestQueue rows where IncludedInDigest is not true.
+2. List recent EmailDecisionLog rows since the last digest if practical; otherwise include rows where ReviewStatus is New.
+3. List MemoryProposals where Status is Pending Review or Needs More Info.
+4. List PromptQueue rows where Status is New or Pending.
+5. Compose an HTML email with sections:
+   - Action Needed
+   - Important To Read
+   - Digest
+   - Memory Work
+   - System Health
+6. Send the email to me using Office 365 Outlook Send an email (V2).
+7. Mark included DigestQueue rows:
+   - IncludedInDigest = true
+   - DigestSentDateTime = utcNow()
+
+Safety:
+- Do not move mail.
+- Do not create drafts.
+- Do not mutate memory tables except digest sent flags.

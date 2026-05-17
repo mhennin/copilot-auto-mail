@@ -1,0 +1,28 @@
+{
+  "id": "NA00",
+  "name": "NA00 - Refresh Memory Brief (Manual)",
+  "supportedImportMode": "Manual or Power Automate Copilot assisted build. Not a generated import package.",
+  "trigger": "Manual trigger. A cloud flow has one trigger; create NA00S separately for the scheduled copy.",
+  "connectors": [
+    "Excel Online (Business)",
+    "OneDrive for Business"
+  ],
+  "inputs": [
+    "OneDrive folder /EmailCopilotPOC",
+    "EmailMemory.xlsx"
+  ],
+  "actions": [
+    "List rows present in Config, ProfileMemory, ProjectMemory, PersonMemory, VoiceRules, and RoutingRules.",
+    "Filter active rows: Status equals Active for memory tables, Enabled equals true for RoutingRules.",
+    "Compose a plain text Email Memory Brief with profile, projects, people, voice rules, and routing rules.",
+    "Create or update /EmailCopilotPOC/MemoryBrief.txt in OneDrive for Business.",
+    "Do not call any external AI service."
+  ],
+  "outputs": [
+    "/EmailCopilotPOC/MemoryBrief.txt"
+  ],
+  "safety": [
+    "Read-only against memory tables.",
+    "Overwrites only MemoryBrief.txt or creates a dated snapshot if update by path is unavailable."
+  ]
+}

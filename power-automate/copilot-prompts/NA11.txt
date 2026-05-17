@@ -1,0 +1,29 @@
+Create a Power Automate cloud flow named "NA11 - Safe Template Drafts".
+
+Use only standard connectors:
+- Office 365 Outlook
+- Excel Online (Business)
+
+Trigger:
+- Manual trigger with inputs for original sender, original subject, original message id, draft template id, and decision id.
+
+Files:
+- Workbook: /EmailCopilotPOC/EmailMemory.xlsx
+
+Steps:
+1. Read DraftTemplates from EmailMemory.xlsx.
+2. Select the active template matching the input DraftTemplateID.
+3. Create an Outlook draft email message:
+   - To = original sender
+   - Subject = Re: original subject
+   - Body = template body plus visible placeholders if needed
+4. Update the matching EmailDecisionLog row if possible:
+   - DraftCreated = true
+   - ActionTaken = Template Draft
+   - Notes = Draft shell created for human review
+
+Safety:
+- Do not use Reply to email (V3), because that can send mail.
+- Do not send automatically.
+- Do not create template drafts for approvals, legal, HR, security, compensation, performance, confidential, or customer escalation content.
+- Do not promise dates, owners, or decisions.

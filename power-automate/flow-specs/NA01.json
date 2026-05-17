@@ -1,0 +1,28 @@
+{
+  "id": "NA01",
+  "name": "NA01 - Queue Bootstrap Documents",
+  "supportedImportMode": "Manual or Power Automate Copilot assisted build. Not a generated import package.",
+  "trigger": "OneDrive for Business: When a file is created in /EmailCopilotPOC/BootstrapDocs.",
+  "connectors": [
+    "OneDrive for Business",
+    "Excel Online (Business)"
+  ],
+  "inputs": [
+    "/EmailCopilotPOC/BootstrapDocs",
+    "EmailMemory.xlsx tables SourceDocs and PromptQueue"
+  ],
+  "actions": [
+    "When a new file is created, add a SourceDocs row with DocumentID, DocumentName, DocumentType, OneDrivePath, ProcessingStatus=New.",
+    "Add a PromptQueue row with PromptType=Bootstrap Document, SourceReference pointing to the file, and the bootstrap prompt text.",
+    "Do not extract document text automatically in the no-admin base build.",
+    "Do not update ProfileMemory, ProjectMemory, PersonMemory, or VoiceRules automatically."
+  ],
+  "outputs": [
+    "SourceDocs row",
+    "PromptQueue row"
+  ],
+  "safety": [
+    "Human must run Copilot manually and paste reviewed output.",
+    "No automatic memory mutation."
+  ]
+}

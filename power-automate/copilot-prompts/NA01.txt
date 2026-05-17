@@ -1,0 +1,36 @@
+Create a Power Automate cloud flow named "NA01 - Queue Bootstrap Documents".
+
+Use only standard connectors:
+- OneDrive for Business
+- Excel Online (Business)
+
+Trigger:
+- OneDrive for Business: When a file is created in /EmailCopilotPOC/BootstrapDocs.
+
+Files:
+- Workbook: /EmailCopilotPOC/EmailMemory.xlsx
+
+Steps:
+1. Add a row to table SourceDocs:
+   - DocumentID = guid()
+   - DocumentName = file name
+   - DocumentType = Other
+   - OneDrivePath = file path
+   - Summary = blank
+   - ProcessingStatus = New
+   - CopilotPromptID = generated prompt id
+   - Notes = blank
+2. Add a row to table PromptQueue:
+   - PromptID = guid()
+   - CreatedDateTime = utcNow()
+   - PromptType = Bootstrap Document
+   - SourceReference = OneDrive file path
+   - PromptText = a prompt telling me to review the document with Microsoft 365 Copilot and return JSON memory rows
+   - ResponseJSON = blank
+   - Status = New
+   - ReviewerNotes = blank
+
+Safety:
+- Do not extract or store full document text.
+- Do not update memory tables automatically.
+- This flow only queues human review.

@@ -1,0 +1,40 @@
+Create a Power Automate cloud flow named "NA02 - Queue Email History Review".
+
+Use only standard connectors:
+- Office 365 Outlook
+- Excel Online (Business)
+- OneDrive for Business
+
+Trigger:
+- Manual trigger.
+
+Files:
+- Workbook: /EmailCopilotPOC/EmailMemory.xlsx
+- Prompt packet folder: /EmailCopilotPOC/PromptPackets
+
+Steps:
+1. Read Config rows for BootstrapHistoryDays and MaxEmailsPerRun.
+2. Get recent emails from Sent Items using Office 365 Outlook Get emails (V3), limited by MaxEmailsPerRun.
+3. Get recent emails from Inbox using Office 365 Outlook Get emails (V3), limited by MaxEmailsPerRun.
+4. For each email, append one row to EmailDecisionLog with metadata:
+   - DecisionID = guid()
+   - ReceivedDateTime or sent time
+   - MessageID
+   - ConversationID if available
+   - InternetMessageID if available
+   - From
+   - To
+   - Subject
+   - BodyPreview only
+   - MatchedRuleIDs = blank
+   - Bucket = Prompt Queue
+   - Confidence = blank
+   - ActionTaken = Logged
+   - ReviewStatus = New
+5. Create small text prompt packet files in /EmailCopilotPOC/PromptPackets for sent-mail learning and received-mail learning.
+6. Add PromptQueue rows pointing to those packet files.
+
+Safety:
+- Do not move, categorize, draft, send, or delete email.
+- Store body preview and metadata only, not full bodies.
+- Keep batches small.

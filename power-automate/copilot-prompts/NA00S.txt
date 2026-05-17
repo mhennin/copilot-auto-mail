@@ -1,0 +1,33 @@
+Create a Power Automate scheduled cloud flow named "NA00S - Refresh Memory Brief (Scheduled)".
+
+Use only standard connectors:
+- Excel Online (Business)
+- OneDrive for Business
+
+Trigger:
+- Recurrence.
+- Run daily at 07:30 local time.
+
+Files:
+- OneDrive for Business folder: /EmailCopilotPOC
+- Workbook: /EmailCopilotPOC/EmailMemory.xlsx
+
+Steps:
+1. Use the same actions as "NA00 - Refresh Memory Brief (Manual)".
+2. List rows present in these Excel tables: Config, ProfileMemory, ProjectMemory, PersonMemory, VoiceRules, RoutingRules.
+3. Filter memory rows where Status equals Active.
+4. Filter RoutingRules where Enabled equals true.
+5. Compose a plain text MemoryBrief.txt with these sections:
+   # Email Memory Brief
+   Generated: current time
+   ## User Profile
+   ## Active Projects
+   ## People
+   ## Voice Rules
+   ## Routing Rules
+6. Create or update /EmailCopilotPOC/MemoryBrief.txt in OneDrive for Business.
+
+Safety:
+- Do not call AI.
+- Do not modify any workbook table rows.
+- Keep the manual NA00 flow for testing; this scheduled flow is only the daily refresh copy.

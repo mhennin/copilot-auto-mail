@@ -1,0 +1,29 @@
+Create a Power Automate cloud flow named "NA30 - Memory Proposal Review Helper".
+
+Use only standard connectors:
+- Excel Online (Business)
+- Office 365 Outlook
+
+Trigger:
+- Manual trigger.
+
+Files:
+- Workbook: /EmailCopilotPOC/EmailMemory.xlsx
+
+Steps:
+1. List MemoryProposals where Status equals Accepted.
+2. Compose a review email listing:
+   - ProposalID
+   - TargetTable
+   - TargetRecordHint
+   - ChangeType
+   - ProposedSummary
+   - ProposedDetails
+   - Risk
+3. Send the review email to me.
+4. Do not automatically write accepted proposals into the target memory table unless an Office Script is added later.
+
+Safety:
+- Base build is notification-only.
+- Do not delete proposal rows.
+- Do not overwrite memory records.

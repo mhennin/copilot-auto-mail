@@ -1,0 +1,48 @@
+Create a Power Automate cloud flow named "NA10 - Incoming Email Triage".
+
+Use only standard connectors:
+- Office 365 Outlook
+- Excel Online (Business)
+- OneDrive for Business
+
+Trigger:
+- Office 365 Outlook: When a new email arrives (V3) in Inbox.
+
+Files:
+- Workbook: /EmailCopilotPOC/EmailMemory.xlsx
+- Prompt packet folder: /EmailCopilotPOC/PromptPackets
+
+Core behavior:
+1. Read all Config rows.
+2. Read all RoutingRules where Enabled equals true.
+3. Evaluate deterministic rule matches against the incoming message:
+   - SenderContains
+   - SenderDomainContains
+   - SubjectContains
+   - BodyPreviewContains
+   - RecipientPattern
+   - Importance
+   - HasAttachments
+4. Use first matching rule ordered by Priority. If no rule matches, fallback:
+   - Bucket = Needs My Judgment
+   - Action = Prompt Queue
+   - Category = AI: Prompt Queue
+   - Confidence = 0.50
+5. Append EmailDecisionLog row with DecisionID=guid(), message metadata, matched rule IDs, bucket, confidence, action, target folder, category, prompt packet path, and ReviewStatus=New.
+6. Append DigestQueue row with DigestID=guid(), CreatedDateTime=utcNow(), message metadata, bucket, summary from body preview, IncludedInDigest=false.
+7. If Config DryRun is true, stop after logging. Optional visible Outlook category marking can be skipped.
+8. If Action is Categorize and DryRun is false, either:
+   - Use Office 365 Outlook "Send an HTTP request" to Microsoft Graph to PATCH the message categories, or
+   - Skip visible category marking and rely on the EmailDecisionLog row.
+9. If Action is Move and AllowFolderMoves is true and score >= MoveConfidenceThreshold, move the email with Office 365 Outlook "Move email (V2)".
+   - Use the folder picker when configuring known target folders.
+   - Do not type slash-separated folder paths into the connector if the picker or folder ID is available.
+10. If Action is Prompt Queue, create a text file in /EmailCopilotPOC/PromptPackets with the email metadata/body preview and a Copilot review prompt, then add a PromptQueue row.
+11. If Action is Template Draft and AllowTemplateDrafts is true, call "NA11 - Safe Template Drafts" or create the draft shell inline.
+
+Safety:
+- Never send email.
+- Never delete email.
+- Never move a message unless a specific rule matched and AllowFolderMoves is true.
+- If uncertain, use Needs My Judgment or Prompt Queue.
+- Do not use AI in this base no-admin flow.

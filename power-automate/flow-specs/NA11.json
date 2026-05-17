@@ -1,0 +1,29 @@
+{
+  "id": "NA11",
+  "name": "NA11 - Safe Template Drafts",
+  "supportedImportMode": "Manual or Power Automate Copilot assisted build. Not a generated import package.",
+  "trigger": "Manual trigger or child-flow style call from NA10 if available.",
+  "connectors": [
+    "Office 365 Outlook",
+    "Excel Online (Business)"
+  ],
+  "inputs": [
+    "DraftTemplates",
+    "Email metadata from NA10"
+  ],
+  "actions": [
+    "Read the selected active DraftTemplates row.",
+    "Create an Outlook draft email to the original sender using Draft an email message.",
+    "Subject should be Re: original subject.",
+    "Body should include only the safe template and placeholders.",
+    "Log DraftCreated=true in EmailDecisionLog where possible."
+  ],
+  "outputs": [
+    "Outlook draft shell"
+  ],
+  "safety": [
+    "Never use Reply to email (V3).",
+    "Never send.",
+    "Never draft approvals or sensitive topics."
+  ]
+}

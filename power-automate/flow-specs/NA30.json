@@ -1,0 +1,26 @@
+{
+  "id": "NA30",
+  "name": "NA30 - Memory Proposal Review Helper",
+  "supportedImportMode": "Manual or Power Automate Copilot assisted build. Not a generated import package.",
+  "trigger": "Manual trigger.",
+  "connectors": [
+    "Excel Online (Business)"
+  ],
+  "inputs": [
+    "MemoryProposals"
+  ],
+  "actions": [
+    "List MemoryProposals where Status=Accepted.",
+    "Send yourself a review email listing accepted proposals and target tables.",
+    "Optionally, if Office Scripts is available, call a script that copies accepted proposals to target memory tables.",
+    "Otherwise leave application of proposals as a manual workbook edit."
+  ],
+  "outputs": [
+    "Review email",
+    "Optional workbook updates if Office Scripts is enabled"
+  ],
+  "safety": [
+    "Base build does not auto-apply proposals.",
+    "No deletion."
+  ]
+}

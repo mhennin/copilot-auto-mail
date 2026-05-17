@@ -1,0 +1,34 @@
+{
+  "id": "NA20",
+  "name": "NA20 - Digest and Control Email",
+  "supportedImportMode": "Manual or Power Automate Copilot assisted build. Not a generated import package.",
+  "trigger": "Scheduled recurrence at 08:00, 12:00, and 16:00 local time.",
+  "connectors": [
+    "Excel Online (Business)",
+    "Office 365 Outlook"
+  ],
+  "inputs": [
+    "DigestQueue",
+    "EmailDecisionLog",
+    "MemoryProposals",
+    "PromptQueue"
+  ],
+  "actions": [
+    "List DigestQueue rows where IncludedInDigest is not true.",
+    "List recent EmailDecisionLog rows.",
+    "List MemoryProposals where Status is Pending Review or Needs More Info.",
+    "List PromptQueue rows where Status is New or Pending.",
+    "Compose an HTML control email with Action Needed, Important To Read, Digest, Memory Work, and System Health.",
+    "Send the digest email to yourself.",
+    "Mark included DigestQueue rows with IncludedInDigest=true and DigestSentDateTime."
+  ],
+  "outputs": [
+    "Digest/control email",
+    "Updated DigestQueue rows"
+  ],
+  "safety": [
+    "No folder moves.",
+    "No drafts.",
+    "No memory mutation except digest status fields."
+  ]
+}

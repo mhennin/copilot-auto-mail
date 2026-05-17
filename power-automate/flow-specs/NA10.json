@@ -1,0 +1,40 @@
+{
+  "id": "NA10",
+  "name": "NA10 - Incoming Email Triage",
+  "supportedImportMode": "Manual or Power Automate Copilot assisted build. Not a generated import package.",
+  "trigger": "Office 365 Outlook: When a new email arrives (V3) in Inbox.",
+  "connectors": [
+    "Office 365 Outlook",
+    "Excel Online (Business)",
+    "OneDrive for Business"
+  ],
+  "inputs": [
+    "Config",
+    "RoutingRules",
+    "Email trigger payload"
+  ],
+  "actions": [
+    "Read Config and enabled RoutingRules.",
+    "Evaluate deterministic rule matches using sender, sender domain, subject, body preview, recipients, importance, and attachment flags.",
+    "Choose the first matching rule ordered by Priority.",
+    "Fallback to Bucket=Needs My Judgment and Action=Prompt Queue.",
+    "Append an EmailDecisionLog row.",
+    "Append a DigestQueue row.",
+    "If DryRun=true, stop after logging. Optional category marking may be skipped.",
+    "If Action=Categorize, either mark the email using the Office 365 Outlook Send an HTTP request action to Microsoft Graph or skip visible marking and rely on Excel logs.",
+    "If Action=Move and AllowFolderMoves=true and score >= MoveConfidenceThreshold, move the message with Move email (V2). Use the folder picker or folder ID rather than typing slash-separated folder paths.",
+    "If Action=Prompt Queue, create a prompt packet and add a PromptQueue row.",
+    "If Action=Template Draft and AllowTemplateDrafts=true, call NA11."
+  ],
+  "outputs": [
+    "EmailDecisionLog row",
+    "DigestQueue row",
+    "Optional category/move/prompt packet"
+  ],
+  "safety": [
+    "Never send.",
+    "Never delete.",
+    "No semantic moves without explicit rules.",
+    "Default to Needs My Judgment."
+  ]
+}
